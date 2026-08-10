@@ -178,17 +178,26 @@ body.preview-print .toolbar{display:none!important;}
   <div class="field">
     <label>Subject Name</label>
     <select id="f-subject" onchange="handleSubject()">
-      <option value="Microprocessor">Microprocessor</option>
-      <option value="Computer Peripherals and Devices">Computer Peripherals and Devices</option>
-      <option value="Web Engineering">Web Engineering</option>
-      <option value="Web Technology Lab">Web Technology Lab</option>
-      <option value="Computer Networks">Computer Networks</option>
-      <option value="Software Engineering">Software Engineering</option>
-      <option value="Data Structures & Algorithms">Data Structures &amp; Algorithms</option>
-      <option value="Database Management Systems">Database Management Systems</option>
-      <option value="Operating Systems">Operating Systems</option>
-      <option value="Object Oriented Programming">Object Oriented Programming</option>
-      <option value="Artificial Intelligence">Artificial Intelligence</option>
+      <optgroup label="Current courses">
+        <option value="Machine Learning">CSE 4203 — Machine Learning</option>
+        <option value="Cryptography and Network Security">CSE 4201 — Cryptography and Network Security</option>
+        <option value="Artificial Intelligence Lab">CSE 4106 — Artificial Intelligence Lab</option>
+        <option value="Artificial Intelligence">CSE 4105 — Artificial Intelligence</option>
+        <option value="Computer Graphics Lab">CSE 4104 — Computer Graphics Lab</option>
+        <option value="Computer Graphics">CSE 4103 — Computer Graphics</option>
+      </optgroup>
+      <optgroup label="Other subjects">
+        <option value="Microprocessor">Microprocessor</option>
+        <option value="Computer Peripherals and Devices">Computer Peripherals and Devices</option>
+        <option value="Web Engineering">Web Engineering</option>
+        <option value="Web Technology Lab">Web Technology Lab</option>
+        <option value="Computer Networks">Computer Networks</option>
+        <option value="Software Engineering">Software Engineering</option>
+        <option value="Data Structures & Algorithms">Data Structures &amp; Algorithms</option>
+        <option value="Database Management Systems">Database Management Systems</option>
+        <option value="Operating Systems">Operating Systems</option>
+        <option value="Object Oriented Programming">Object Oriented Programming</option>
+      </optgroup>
       <option value="custom">✏️ Type my own...</option>
     </select>
     <input id="f-subject-custom" class="custom-inp" type="text" placeholder="Type subject name..." oninput="updatePage()"/>
@@ -196,7 +205,7 @@ body.preview-print .toolbar{display:none!important;}
 
   <div class="field">
     <label>Course Code</label>
-    <input id="f-code" type="text" value="CSE-3112" placeholder="e.g. CSE-3209"/>
+    <input id="f-code" type="text" value="CSE 4203" placeholder="e.g. CSE 4203"/>
   </div>
 
   <div class="field">
@@ -297,16 +306,16 @@ body.preview-print .toolbar{display:none!important;}
       <div class="bb-label" id="p-doc-label">Assignment</div>
       <div class="bb-topic" id="p-topic">Design a Website Using HTML &amp; CSS</div>
       <div class="bb-meta">
-        <span id="p-sub">Microprocessor</span> &nbsp;|&nbsp;
-        <span id="p-code">CSE-3112</span> &nbsp;|&nbsp;
+        <span id="p-sub">Machine Learning</span> &nbsp;|&nbsp;
+        <span id="p-code">CSE 4203</span> &nbsp;|&nbsp;
         <span id="p-sem">Spring 2025</span>
       </div>
     </div>
 
     <div class="info-row">
-      <div class="info-chip"><div class="ic-label">Subject name</div><div class="ic-val" id="p-info-subject">Microprocessor</div></div>
+      <div class="info-chip"><div class="ic-label">Subject name</div><div class="ic-val" id="p-info-subject">Machine Learning</div></div>
       <div class="info-chip"><div class="ic-label">University</div><div class="ic-val">Prime University</div></div>
-      <div class="info-chip"><div class="ic-label">Course Code</div><div class="ic-val" id="p-code2">CSE-3112</div></div>
+      <div class="info-chip"><div class="ic-label">Course Code</div><div class="ic-val" id="p-code2">CSE 4203</div></div>
       <div class="info-chip"><div class="ic-label">Semester</div><div class="ic-val" id="p-sem2">Spring 2025</div></div>
     </div>
 
@@ -371,6 +380,20 @@ const TEACHERS = {
   RJA: { name:'Rafia Jannet Antora',               pos:'Lecturer',                        dept:DEPT, phone:'01763929666',    email:'antoraku@gmail.com'                 }
 };
 
+// Subject → Course code (auto-fills Course Code field)
+const SUBJECT_CODE = {
+  'Machine Learning':                         'CSE 4203',
+  'Cryptography and Network Security':        'CSE 4201',
+  'Artificial Intelligence Lab':              'CSE 4106',
+  'Artificial Intelligence':                  'CSE 4105',
+  'Computer Graphics Lab':                    'CSE 4104',
+  'Computer Graphics':                        'CSE 4103',
+  'Microprocessor':                           'CSE-3112',
+  'Computer Peripherals and Devices':         'CSE 3209',
+  'Web Engineering':                          'CSE-3211',
+  'Web Technology Lab':                       'CSE-3212'
+};
+
 // Subject → Teacher mapping
 const SUBJECT_TEACHER = {
   'Microprocessor':                           'NS',
@@ -413,6 +436,10 @@ function handleSubject(){
   const sel = document.getElementById('f-subject');
   const custom = document.getElementById('f-subject-custom');
   custom.style.display = sel.value === 'custom' ? 'block' : 'none';
+  // auto-fill course code when known
+  if(sel.value !== 'custom' && SUBJECT_CODE[sel.value]){
+    document.getElementById('f-code').value = SUBJECT_CODE[sel.value];
+  }
   // auto-switch teacher
   const autoKey = SUBJECT_TEACHER[sel.value] || 'RA';
   applyTeacher(autoKey);
@@ -474,8 +501,8 @@ document.querySelectorAll('.toolbar input,.toolbar select').forEach(el=>{
 });
 
 // Init
-applyTeacher('RA');
-updatePage();
+// Init — first subject fills code + cover
+handleSubject();
 </script>
 </body>
 </html>
