@@ -73,6 +73,15 @@ button{touch-action:manipulation;}
 .site-credit a{color:var(--navy);font-weight:700;text-decoration:none;border-bottom:1px solid transparent;}
 .site-credit a:hover{border-bottom-color:var(--navy);color:var(--navy2);}
 .site-credit .cr{opacity:.85;}
+.save-hint{
+  grid-column:span 2;font-size:.72rem;color:var(--muted);line-height:1.45;
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;
+}
+.link-btn{
+  background:none;border:none;padding:0;color:var(--navy);font-weight:700;font-size:.72rem;
+  cursor:pointer;text-decoration:underline;text-underline-offset:2px;
+}
+.link-btn:hover{color:var(--navy2);}
 
 /* Design picker */
 .design-picker{display:none;width:100%;max-width:980px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:22px 24px 26px;box-shadow:var(--shadow);}
@@ -306,7 +315,7 @@ body.preview-print .design-picker{display:none!important;}
   .toolbar{padding:16px 14px 18px;gap:12px;border-radius:12px;}
   .toolbar h2{font-size:.95rem;line-height:1.35;}
   .toolbar,.info-row,.submit-grid{grid-template-columns:1fr;}
-  .toolbar h2,.divider,.sec-lbl,.field.full,.teacher-preview,.print-btn,.sticky-cta,.site-credit{grid-column:span 1;}
+  .toolbar h2,.divider,.sec-lbl,.field.full,.teacher-preview,.print-btn,.sticky-cta,.site-credit,.save-hint{grid-column:span 1;}
   .teacher-preview{gap:4px 12px;padding:10px 12px;}
   .design-picker{padding:16px 14px 18px;border-radius:12px;}
   .design-grid{grid-template-columns:1fr 1fr;gap:10px;}
@@ -477,20 +486,23 @@ body.preview-print .design-picker{display:none!important;}
 
   <div class="field">
     <label>Your Full Name</label>
-    <input id="f-sname" type="text" value="Md. Abu Rahan"/>
+    <input id="f-sname" type="text" value="" placeholder="Your full name" autocomplete="name"/>
   </div>
   <div class="field">
     <label>Student ID</label>
-    <input id="f-sid" type="text" value="0282310005101034"/>
+    <input id="f-sid" type="text" value="" placeholder="e.g. 0282310005101034" autocomplete="off"/>
   </div>
   <div class="field">
     <label>Contact Number</label>
-    <input id="f-sphone" type="text" value="01834526714"/>
+    <input id="f-sphone" type="text" value="" placeholder="e.g. 01XXXXXXXXX" autocomplete="tel"/>
   </div>
   <div class="field">
     <label>Email</label>
-    <input id="f-semail" type="text" value="abu.rahan14@gmail.com"/>
+    <input id="f-semail" type="email" value="" placeholder="you@example.com" autocomplete="email"/>
   </div>
+  <p class="save-hint">Your details are saved in this browser only — no need to type them every time.
+    <button type="button" class="link-btn" onclick="clearSavedForm()">Clear saved data</button>
+  </p>
 
   <div class="sticky-cta">
     <button class="print-btn" type="button" onclick="openDesignPicker()">📄 Choose Design &amp; Print</button>
@@ -708,10 +720,10 @@ body.preview-print .design-picker{display:none!important;}
       <div class="sub-box">
         <div class="sub-hdr hdr-by">Submitted By</div>
         <div class="sub-body">
-          <div class="srow srow-name"><div class="sl">Name</div><div class="sv" id="p-sname">Md. Abu Rahan</div></div>
-          <div class="srow"><div class="sl">Student ID</div><div class="sv" id="p-sid">0282310005101034</div></div>
-          <div class="srow"><div class="sl">Phone</div><div class="sv" id="p-sphone">01834526714</div></div>
-          <div class="srow"><div class="sl">Email</div><div class="sv sm" id="p-semail">abu.rahan14@gmail.com</div></div>
+          <div class="srow srow-name"><div class="sl">Name</div><div class="sv" id="p-sname">—</div></div>
+          <div class="srow"><div class="sl">Student ID</div><div class="sv" id="p-sid">—</div></div>
+          <div class="srow"><div class="sl">Phone</div><div class="sv" id="p-sphone">—</div></div>
+          <div class="srow"><div class="sl">Email</div><div class="sv sm" id="p-semail">—</div></div>
           <div class="srow"><div class="sl">Department</div><div class="sv sm">Dept. of CSE, Prime University</div></div>
         </div>
       </div>
@@ -855,6 +867,7 @@ function suggestSemester(){
 function updatePage(){
   const g = id => document.getElementById(id).value;
   const s = (id, val) => { const el=document.getElementById(id); if(el) el.textContent=val; };
+  const orDash = v => (v && String(v).trim()) ? v : '—';
   const yh = document.getElementById('year-hint-val');
   if(yh) yh.textContent = String(getCurrentYear());
 
@@ -868,10 +881,10 @@ function updatePage(){
   s('p-sem',   semLabel);
   s('p-code2', g('f-code'));
   s('p-sem2',  semLabel);
-  s('p-sname', g('f-sname'));
-  s('p-sid',   g('f-sid'));
-  s('p-sphone',g('f-sphone'));
-  s('p-semail',g('f-semail'));
+  s('p-sname', orDash(g('f-sname')));
+  s('p-sid',   orDash(g('f-sid')));
+  s('p-sphone',orDash(g('f-sphone')));
+  s('p-semail',orDash(g('f-semail')));
 
   const dv = document.getElementById('f-date').value;
   if(dv){
@@ -880,6 +893,75 @@ function updatePage(){
   } else {
     s('p-date', '—');
   }
+}
+
+const STORAGE_KEY = 'pu_cover_form_v1';
+const FORM_IDS = [
+  'f-doc-type','f-topic','f-subject','f-subject-custom','f-code','f-semester','f-date',
+  'f-teacher','f-sname','f-sid','f-sphone','f-semail'
+];
+
+function saveFormToStorage(){
+  try{
+    const data = {};
+    FORM_IDS.forEach(id => {
+      const el = document.getElementById(id);
+      if(el) data[id] = el.value;
+    });
+    data.design = selectedDesign;
+    data.color = selectedColor;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }catch(e){ /* private mode / quota */ }
+}
+
+function loadFormFromStorage(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return false;
+    const data = JSON.parse(raw);
+    FORM_IDS.forEach(id => {
+      if(data[id] == null) return;
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.value = data[id];
+    });
+    const custom = document.getElementById('f-subject-custom');
+    if(custom) custom.style.display = document.getElementById('f-subject').value === 'custom' ? 'block' : 'none';
+    if(data.design && DESIGN_NAMES[data.design]) applyDesign(data.design);
+    if(data.color && COLOR_NAMES[data.color]) applyColor(data.color);
+    if(data['f-teacher']) applyTeacher(data['f-teacher']);
+    else clearTeacher();
+    return true;
+  }catch(e){
+    return false;
+  }
+}
+
+function clearSavedForm(){
+  try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+  FORM_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if(!el) return;
+    if(el.tagName === 'SELECT'){
+      if(id === 'f-doc-type') el.value = 'Assignment';
+      else if(id === 'f-subject') el.selectedIndex = 0;
+      else if(id === 'f-semester') el.value = suggestSemester();
+      else if(id === 'f-teacher') el.value = '';
+      else el.selectedIndex = 0;
+    } else {
+      el.value = '';
+    }
+  });
+  document.getElementById('f-subject-custom').style.display = 'none';
+  document.getElementById('f-date').valueAsDate = new Date();
+  if(SUBJECT_CODE[document.getElementById('f-subject').value]){
+    document.getElementById('f-code').value = SUBJECT_CODE[document.getElementById('f-subject').value];
+  }
+  clearTeacher();
+  applyDesign('classic');
+  applyColor('mono');
+  syncPickerSelection();
+  updatePage();
 }
 
 /** Flow: form → design picker → preview → print */
@@ -947,12 +1029,14 @@ function selectDesign(name, btn){
   applyDesign(name);
   document.querySelectorAll('.design-card').forEach(c => c.classList.remove('selected'));
   if(btn) btn.classList.add('selected');
+  saveFormToStorage();
 }
 
 function selectColor(name, btn){
   applyColor(name);
   document.querySelectorAll('.color-card').forEach(c => c.classList.remove('selected'));
   if(btn) btn.classList.add('selected');
+  saveFormToStorage();
 }
 
 function syncPickerSelection(){
@@ -1021,18 +1105,32 @@ window.addEventListener('afterprint', function(){
 
 // Wire all inputs
 document.querySelectorAll('.toolbar input,.toolbar select').forEach(el=>{
-  el.addEventListener('input',  updatePage);
-  el.addEventListener('change', updatePage);
+  el.addEventListener('input',  function(){ updatePage(); saveFormToStorage(); });
+  el.addEventListener('change', function(){ updatePage(); saveFormToStorage(); });
 });
 
-// Init — first subject fills code + cover; teacher stays unselected
-document.getElementById('f-semester').value = suggestSemester();
+// Init
 const crYear = document.getElementById('cr-year');
 if(crYear) crYear.textContent = String(getCurrentYear());
-handleSubject();
-clearTeacher();
-applyDesign('classic');
-applyColor('mono');
+
+const restored = loadFormFromStorage();
+if(!restored){
+  document.getElementById('f-semester').value = suggestSemester();
+  document.getElementById('f-date').valueAsDate = new Date();
+  handleSubject();
+  clearTeacher();
+  applyDesign('classic');
+  applyColor('mono');
+} else {
+  if(!document.getElementById('f-date').value){
+    document.getElementById('f-date').valueAsDate = new Date();
+  }
+  if(!document.getElementById('f-semester').value){
+    document.getElementById('f-semester').value = suggestSemester();
+  }
+  updatePage();
+}
+syncPickerSelection();
 updatePage();
 </script>
 </body>
