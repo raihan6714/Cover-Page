@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#0f2044"/>
+<meta name="mobile-web-app-capable" content="yes"/>
 <title>Assignment Cover Page — Prime University</title>
+<link rel="stylesheet" href="css/designs.css"/>
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 :root{
@@ -11,10 +14,22 @@
   --red:#c41e25;--white:#fff;--off:#f4f6fa;--muted:#5c6578;--border:#cfd6e0;
   --paper:#fafbfc;--shadow:0 1px 2px rgba(15,32,68,.06);
   --radius:10px;
-  /* কভার: রঙ ছাড়াই প্রিন্ট — কালো/ধূসর বর্ডার */
   --ink:#111;--line:#222;--line-soft:#888;
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-top:env(safe-area-inset-top,0px);
 }
-body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#e8ecf4;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:30px 16px;gap:20px;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+  background:var(--off);
+  min-height:100vh;min-height:100dvh;
+  display:flex;flex-direction:column;align-items:center;
+  padding:24px 16px calc(24px + var(--safe-bottom));
+  gap:16px;
+  -webkit-tap-highlight-color:transparent;
+}
+button,input,select{font:inherit;-webkit-appearance:none;appearance:none;}
+button{touch-action:manipulation;}
 
 /* TOOLBAR */
 .toolbar{background:var(--white);border-radius:var(--radius);padding:20px 28px;border:1px solid var(--border);box-shadow:var(--shadow);width:100%;max-width:860px;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
@@ -24,18 +39,153 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#e8ecf4;
 .field{display:flex;flex-direction:column;gap:5px;}
 .field.full{grid-column:span 2;}
 .field label{font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
-.field input,.field select{padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:.88rem;color:var(--navy);font-family:inherit;outline:none;transition:border-color .2s;background:var(--white);}
-.field input:focus,.field select:focus{border-color:var(--navy2);}
-.custom-inp{display:none;margin-top:6px;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:.88rem;color:var(--navy);font-family:inherit;outline:none;background:var(--white);}
+.field input,.field select{
+  padding:11px 12px;border:1.5px solid var(--border);border-radius:8px;
+  font-size:1rem;color:var(--navy);font-family:inherit;outline:none;
+  transition:border-color .2s;background:var(--white);min-height:44px;width:100%;
+}
+.field input:focus,.field select:focus{border-color:var(--navy2);box-shadow:0 0 0 3px rgba(26,52,100,.12);}
+.custom-inp{display:none;margin-top:6px;padding:11px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:1rem;color:var(--navy);font-family:inherit;outline:none;background:var(--white);min-height:44px;width:100%;}
 .custom-inp:focus{border-color:var(--navy2);}
+.field select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%235c6578' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;padding-right:36px;
+}
+.year-hint{font-size:.72rem;color:var(--muted);margin-top:4px;}
+.year-hint strong{color:var(--navy);}
 
 /* teacher preview badge in toolbar */
 .teacher-preview{grid-column:span 2;background:var(--off);border-radius:var(--radius);padding:12px 16px;border:1px solid var(--border);border-left:3px solid var(--gold);font-size:.83rem;color:var(--navy);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;}
 .teacher-preview strong{color:var(--navy);font-size:.9rem;}
 .teacher-preview span{color:var(--muted);font-size:.8rem;}
 
-.print-btn{grid-column:span 2;background:var(--navy);color:var(--white);border:none;padding:13px;border-radius:8px;font-size:.95rem;font-weight:700;cursor:pointer;transition:background .2s;}
+.print-btn{grid-column:span 2;background:var(--navy);color:var(--white);border:none;padding:14px;border-radius:8px;font-size:.95rem;font-weight:700;cursor:pointer;transition:background .2s,transform .1s;min-height:48px;}
 .print-btn:hover{background:var(--gold);color:var(--navy);}
+.print-btn:active{transform:scale(.98);}
+.btn-secondary{background:var(--white);color:var(--navy);border:1.5px solid var(--border);}
+.btn-secondary:hover{background:var(--off);color:var(--navy);}
+.sticky-cta{grid-column:span 2;}
+.sticky-cta .print-btn{width:100%;grid-column:auto;display:block;}
+.site-credit{
+  grid-column:span 2;text-align:center;font-size:.75rem;color:var(--muted);
+  padding-top:8px;line-height:1.5;letter-spacing:.01em;
+}
+.site-credit a{color:var(--navy);font-weight:700;text-decoration:none;border-bottom:1px solid transparent;}
+.site-credit a:hover{border-bottom-color:var(--navy);color:var(--navy2);}
+.site-credit .cr{opacity:.85;}
+
+/* Design picker */
+.design-picker{display:none;width:100%;max-width:980px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:22px 24px 26px;box-shadow:var(--shadow);}
+body.pick-design .toolbar{display:none!important;}
+body.pick-design .design-picker{display:block;}
+body.pick-design .cover-wrap{display:none!important;}
+.design-picker h2{font-size:1.15rem;color:var(--navy);margin-bottom:6px;}
+.design-picker .dp-sub{font-size:.85rem;color:var(--muted);margin-bottom:14px;line-height:1.45;}
+.dp-section-title{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--navy);margin:18px 0 10px;}
+.color-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;}
+.design-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;}
+.color-card{
+  border:2px solid var(--border);border-radius:12px;padding:10px 8px 12px;cursor:pointer;
+  background:#fff;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;
+  transition:border-color .15s,box-shadow .15s;min-height:44px;color:inherit;
+}
+.color-card:hover{border-color:var(--navy2);}
+.color-card.selected{border-color:var(--navy);box-shadow:0 0 0 2px rgba(15,32,68,.12);}
+.color-card:focus-visible{outline:2px solid var(--navy);outline-offset:2px;}
+.swatch{display:flex;width:100%;height:28px;border-radius:8px;overflow:hidden;border:1px solid rgba(0,0,0,.08);}
+.swatch span{flex:1;}
+.color-card h3{font-size:.78rem;color:var(--navy);font-weight:800;}
+.color-card p{font-size:.65rem;color:var(--muted);line-height:1.3;}
+.swatch-mono span:nth-child(1){background:#111;}
+.swatch-mono span:nth-child(2){background:#666;}
+.swatch-mono span:nth-child(3){background:#ddd;}
+.swatch-navy span:nth-child(1){background:#0f2044;}
+.swatch-navy span:nth-child(2){background:#c41e25;}
+.swatch-navy span:nth-child(3){background:#e8a42e;}
+.swatch-forest span:nth-child(1){background:#1f6b45;}
+.swatch-forest span:nth-child(2){background:#c45c1a;}
+.swatch-forest span:nth-child(3){background:#e8f2ec;}
+.swatch-burgundy span:nth-child(1){background:#7a1f2e;}
+.swatch-burgundy span:nth-child(2){background:#b8860b;}
+.swatch-burgundy span:nth-child(3){background:#f6e9ec;}
+.swatch-ocean span:nth-child(1){background:#0e7490;}
+.swatch-ocean span:nth-child(2){background:#ea580c;}
+.swatch-ocean span:nth-child(3){background:#e6f4f8;}
+.swatch-slate span:nth-child(1){background:#334155;}
+.swatch-slate span:nth-child(2){background:#0ea5e9;}
+.swatch-slate span:nth-child(3){background:#eef2f7;}
+.swatch-sunset span:nth-child(1){background:#c2410c;}
+.swatch-sunset span:nth-child(2){background:#db2777;}
+.swatch-sunset span:nth-child(3){background:#fff1e6;}
+.swatch-charcoal span:nth-child(1){background:#111827;}
+.swatch-charcoal span:nth-child(2){background:#d97706;}
+.swatch-charcoal span:nth-child(3){background:#f3f4f6;}
+.swatch-sand span:nth-child(1){background:#6b4f32;}
+.swatch-sand span:nth-child(2){background:#b45309;}
+.swatch-sand span:nth-child(3){background:#f5efe4;}
+.swatch-rose span:nth-child(1){background:#be123c;}
+.swatch-rose span:nth-child(2){background:#0f766e;}
+.swatch-rose span:nth-child(3){background:#fce7ef;}
+.thumb-banner .t-head{background:#222;padding:6px;margin:-8px -8px 0;border:none;color:#fff;}
+.thumb-banner .t-lines i{background:#eee;}
+.thumb-banner .t-lines i:nth-child(2){background:#bbb;}
+.thumb-sidebar{border-left:5px solid #222;}
+.thumb-stack .t-cols{grid-template-columns:1fr;}
+.thumb-stack .t-row{grid-template-columns:1fr 1fr;}
+.design-card{
+  border:2px solid var(--border);border-radius:12px;padding:12px 12px 14px;cursor:pointer;
+  background:#fff;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,box-shadow .15s;
+  text-align:left;color:inherit;min-height:44px;
+}
+.design-card:hover{border-color:var(--navy2);box-shadow:0 6px 20px rgba(15,32,68,.1);}
+.design-card.selected{border-color:var(--navy);box-shadow:0 0 0 2px rgba(15,32,68,.15);}
+.design-card:focus-visible{outline:2px solid var(--navy);outline-offset:2px;}
+.design-card h3{font-size:.88rem;color:var(--navy);font-weight:800;}
+.design-card p{font-size:.72rem;color:var(--muted);line-height:1.4;}
+.thumb{
+  aspect-ratio:210/297;width:100%;border:1px solid #ccc;border-radius:4px;background:#fff;
+  position:relative;overflow:hidden;padding:8px;display:flex;flex-direction:column;gap:5px;
+}
+.thumb .t-head{display:flex;gap:6px;align-items:center;border-bottom:1px solid #222;padding-bottom:5px;}
+.thumb .t-logo{width:14px;height:14px;border:1px solid #333;border-radius:50%;flex-shrink:0;}
+.thumb .t-lines{flex:1;display:flex;flex-direction:column;gap:2px;}
+.thumb .t-lines i{display:block;height:3px;background:#222;border-radius:1px;}
+.thumb .t-lines i:nth-child(2){width:70%;height:2px;background:#888;}
+.thumb .t-badge{border:1px solid #222;padding:6px 5px;min-height:28px;}
+.thumb .t-row{display:grid;grid-template-columns:1fr 1fr;gap:3px;}
+.thumb .t-cell{border:1px solid #999;height:14px;}
+.thumb .t-cols{display:grid;grid-template-columns:1fr 1fr;gap:3px;flex:1;}
+.thumb .t-box{border:1px solid #999;flex:1;min-height:36px;}
+.thumb .t-foot{border:1px solid #999;height:10px;margin-top:auto;}
+/* thumb variants */
+.thumb-formal .t-head{flex-direction:column;text-align:center;}
+.thumb-formal .t-logo{margin:0 auto;border-radius:50%;}
+.thumb-formal .t-badge{border-left:none;border-right:none;border-radius:0;}
+.thumb-lined .t-logo{border-radius:2px;}
+.thumb-lined .t-badge{border-radius:0;}
+.thumb-lined .t-cell,.thumb-lined .t-box,.thumb-lined .t-foot{border-radius:0;border-color:#222;}
+.thumb-frame{border:2px solid #111;outline:1px solid #111;outline-offset:-4px;}
+.thumb-frame .t-badge{border-left:4px solid #111;}
+.dp-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;position:sticky;bottom:calc(8px + var(--safe-bottom));z-index:5;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 28%);padding-top:12px;}
+.dp-actions button{flex:1;min-width:140px;padding:12px;border-radius:8px;font-size:.92rem;font-weight:700;cursor:pointer;border:none;min-height:48px;}
+.dp-actions .print-btn{grid-column:auto;}
+
+/* Preview chrome */
+.preview-bar{
+  display:none;width:100%;max-width:980px;background:var(--white);border:1px solid var(--border);
+  border-radius:var(--radius);padding:12px 16px;box-shadow:var(--shadow);
+  align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  position:sticky;top:calc(8px + var(--safe-top));z-index:20;
+}
+body.preview-print .preview-bar{display:flex;}
+body.preview-print .design-picker{display:none!important;}
+.preview-bar .pb-label{font-size:.85rem;color:var(--navy);font-weight:700;}
+.preview-bar .pb-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.preview-bar button{padding:10px 14px;border-radius:8px;font-size:.85rem;font-weight:700;cursor:pointer;border:none;min-height:44px;}
+.ic-val,.bb-topic,.srow .sv{overflow-wrap:anywhere;word-break:break-word;}
+@media print{
+  .design-picker,.preview-bar{display:none!important;}
+}
 
 /* A4 — স্ক্রিনে প্রথমে লুকানো; প্রিন্ট বাটনে প্রিভিউ বা @media print এ দেখা যাবে */
 .cover-wrap{width:210mm;min-height:297mm;background:var(--white);box-shadow:var(--shadow);border:1px solid var(--border);border-radius:var(--radius);position:relative;overflow:hidden;display:none;flex-direction:column;}
@@ -44,33 +194,35 @@ body.preview-print{
   background:linear-gradient(165deg,#dce4f2 0%,#e8ecf4 42%,#d4dce8 100%);
   min-height:100vh;
   min-height:100dvh;
-  padding:0!important;
+  padding:16px!important;
   margin:0;
   display:flex;
   flex-direction:column;
   align-items:center;
-  justify-content:center;
+  justify-content:flex-start;
   overflow:auto;
+  gap:14px;
 }
 body.preview-print .cover-wrap{
   display:flex;
   flex-shrink:0;
   /* ভিউপোর্টে সম্পূর্ণ A4 অনুপাত (উচ্চতা/প্রস্থ সীমার ভিতর) */
-  width:min(210mm,100vw,calc((100vh - 24px) * 210 / 297));
+  width:min(210mm,100vw,calc((100vh - 90px) * 210 / 297));
   aspect-ratio:210/297;
   height:auto;
   min-height:0;
-  max-height:min(297mm,calc(100vh - 16px));
+  max-height:min(297mm,calc(100vh - 80px));
   box-shadow:0 12px 40px rgba(15,32,68,.12);
   border-radius:var(--radius);
 }
 @supports (height:100dvh){
   body.preview-print .cover-wrap{
-    width:min(210mm,100vw,calc((100dvh - 24px) * 210 / 297));
-    max-height:min(297mm,calc(100dvh - 16px));
+    width:min(210mm,100vw,calc((100dvh - 90px) * 210 / 297));
+    max-height:min(297mm,calc(100dvh - 80px));
   }
 }
 body.preview-print .toolbar{display:none!important;}
+body.preview-print .design-picker{display:none!important;}
 .band-top{height:2px;background:var(--line);}
 .band-red{height:1px;background:var(--ink);}
 .bg-dec{display:none;}
@@ -122,6 +274,7 @@ body.preview-print .toolbar{display:none!important;}
   html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   body{background:#fff!important;padding:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   .toolbar{display:none!important;}
+  .design-picker,.preview-bar{display:none!important;}
   .cover-wrap{
     display:flex!important;flex-direction:column;
     box-shadow:none!important;border-radius:0!important;
@@ -130,14 +283,9 @@ body.preview-print .toolbar{display:none!important;}
     max-height:none!important;
     aspect-ratio:auto!important;
     background:#fff!important;
-    border:1pt solid #000!important;
+    border:1pt solid var(--c-line, #000)!important;
     -webkit-print-color-adjust:exact;print-color-adjust:exact;
   }
-  .band-top,.band-red,.band-bottom,.band-bottom2{background:#000!important;}
-  .badge-box,.info-chip,.sub-box,.date-bar{background:#fff!important;border-color:#333!important;}
-  .sub-hdr{background:#fff!important;color:#000!important;border-bottom-color:#000!important;}
-  .bb-label,.bb-meta,.tagline,.ic-label,.date-loc,.srow .sl{color:#444!important;}
-  .bb-topic,.univ-name,.dept-name,.ic-val,.srow .sv,.date-bar span{color:#000!important;}
   .cover-inner{padding:9mm 10mm 10mm!important;gap:6mm!important;}
   .cover-header{gap:5mm!important;padding-bottom:5mm!important;}
   .badge-box,.info-row,.submit-grid,.date-bar{break-inside:avoid;page-break-inside:avoid;}
@@ -149,10 +297,64 @@ body.preview-print .toolbar{display:none!important;}
     margin:0;
   }
 }
+@media(max-width:900px){
+  .design-grid{grid-template-columns:repeat(2,1fr);}
+  .color-grid{grid-template-columns:repeat(3,1fr);}
+}
 @media(max-width:740px){
-  .cover-wrap{width:100%;}
+  body{padding:12px 12px calc(16px + var(--safe-bottom));gap:12px;}
+  .toolbar{padding:16px 14px 18px;gap:12px;border-radius:12px;}
+  .toolbar h2{font-size:.95rem;line-height:1.35;}
   .toolbar,.info-row,.submit-grid{grid-template-columns:1fr;}
-  .toolbar h2,.divider,.sec-lbl,.field.full,.teacher-preview,.print-btn{grid-column:span 1;}
+  .toolbar h2,.divider,.sec-lbl,.field.full,.teacher-preview,.print-btn,.sticky-cta,.site-credit{grid-column:span 1;}
+  .teacher-preview{gap:4px 12px;padding:10px 12px;}
+  .design-picker{padding:16px 14px 18px;border-radius:12px;}
+  .design-grid{grid-template-columns:1fr 1fr;gap:10px;}
+  .color-grid{grid-template-columns:repeat(3,1fr);gap:8px;}
+  .design-card{padding:10px;}
+  .design-card p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .dp-actions{flex-direction:column;}
+  .dp-actions button{width:100%;min-width:0;}
+  .preview-bar{
+    flex-direction:column;align-items:stretch;padding:10px 12px;
+    position:sticky;top:0;border-radius:0 0 12px 12px;
+    width:calc(100% + 0px);max-width:100%;
+  }
+  .preview-bar .pb-actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .preview-bar .pb-actions .print-btn{grid-column:1 / -1;}
+  .preview-bar button{width:100%;}
+  body.preview-print{padding:0 0 16px!important;gap:0;}
+  body.preview-print .cover-wrap{
+    width:min(100vw - 16px,calc((100dvh - 130px) * 210 / 297));
+    max-height:calc(100dvh - 120px);
+    margin:12px auto 0;
+    border-radius:8px;
+  }
+  .cover-wrap{width:100%;}
+  /* cover content scales with page; keep readable when preview is small */
+  .sticky-cta{
+    position:sticky;bottom:calc(8px + var(--safe-bottom));z-index:5;
+    margin-top:4px;padding-top:8px;
+    background:linear-gradient(180deg,rgba(255,255,255,0),#fff 35%);
+  }
+}
+@media(max-width:480px){
+  .design-grid{grid-template-columns:1fr 1fr;gap:8px;}
+  .thumb{padding:6px;gap:4px;}
+  .design-card h3{font-size:.8rem;}
+  .design-card p{font-size:.65rem;}
+  .field label{font-size:.65rem;}
+  .sec-lbl{font-size:.68rem;}
+  body.preview-print .cover-wrap{
+    width:calc(100vw - 12px);
+    max-height:none;
+    aspect-ratio:210/297;
+  }
+}
+@media(max-width:360px){
+  .design-grid{grid-template-columns:1fr;}
+  .color-grid{grid-template-columns:1fr 1fr;}
+  .preview-bar .pb-actions{grid-template-columns:1fr;}
 }
 </style>
 </head>
@@ -179,20 +381,23 @@ body.preview-print .toolbar{display:none!important;}
     <label>Subject Name</label>
     <select id="f-subject" onchange="handleSubject()">
       <optgroup label="Current courses">
+        <option value="Software Engineering">CSE 4107 — Software Engineering</option>
+        <option value="Digital Image Processing">CSE 4207 — Digital Image Processing</option>
+        <option value="Robotics">CSE 4243 — Robotics</option>
+        <option value="Computer Networking">CSE 4101 — Computer Networking</option>
+        <option value="Computer Networking Lab">CSE 4102 — Computer Networking Lab</option>
+      </optgroup>
+      <optgroup label="Other subjects">
         <option value="Machine Learning">CSE 4203 — Machine Learning</option>
         <option value="Cryptography and Network Security">CSE 4201 — Cryptography and Network Security</option>
         <option value="Artificial Intelligence Lab">CSE 4106 — Artificial Intelligence Lab</option>
         <option value="Artificial Intelligence">CSE 4105 — Artificial Intelligence</option>
         <option value="Computer Graphics Lab">CSE 4104 — Computer Graphics Lab</option>
         <option value="Computer Graphics">CSE 4103 — Computer Graphics</option>
-      </optgroup>
-      <optgroup label="Other subjects">
         <option value="Microprocessor">Microprocessor</option>
         <option value="Computer Peripherals and Devices">Computer Peripherals and Devices</option>
         <option value="Web Engineering">Web Engineering</option>
         <option value="Web Technology Lab">Web Technology Lab</option>
-        <option value="Computer Networks">Computer Networks</option>
-        <option value="Software Engineering">Software Engineering</option>
         <option value="Data Structures & Algorithms">Data Structures &amp; Algorithms</option>
         <option value="Database Management Systems">Database Management Systems</option>
         <option value="Operating Systems">Operating Systems</option>
@@ -205,12 +410,17 @@ body.preview-print .toolbar{display:none!important;}
 
   <div class="field">
     <label>Course Code</label>
-    <input id="f-code" type="text" value="CSE 4203" placeholder="e.g. CSE 4203"/>
+    <input id="f-code" type="text" value="CSE 4107" placeholder="e.g. CSE 4107"/>
   </div>
 
   <div class="field">
     <label>Semester</label>
-    <input id="f-semester" type="text" value="Spring 2025" placeholder="e.g. Spring 2025"/>
+    <select id="f-semester">
+      <option value="Spring">Spring</option>
+      <option value="Summer">Summer</option>
+      <option value="Fall">Fall</option>
+    </select>
+    <div class="year-hint">Year is always <strong id="year-hint-val">2026</strong></div>
   </div>
 
   <div class="field">
@@ -219,11 +429,12 @@ body.preview-print .toolbar{display:none!important;}
   </div>
 
   <div class="divider"></div>
-  <div class="sec-lbl">📌 Submitted To — Auto-fills by Subject</div>
+  <div class="sec-lbl">📌 Submitted To</div>
 
   <div class="field full">
-    <label>Select Teacher (auto-selected by subject, or override)</label>
+    <label>Select Teacher</label>
     <select id="f-teacher" onchange="applyTeacher()">
+      <option value="" selected>— Select teacher —</option>
       <optgroup label="Professor / Head">
         <option value="MBM">Dr. Momotaz Begum Momo — Professor</option>
         <option value="SI">Md. Shihabul Islam — Associate Professor &amp; Head</option>
@@ -255,10 +466,10 @@ body.preview-print .toolbar{display:none!important;}
 
   <!-- live teacher preview -->
   <div class="teacher-preview" id="teacher-preview">
-    <strong id="prev-name">Rezoana Akter</strong>
-    <span id="prev-pos">Assistant Professor</span>
-    <span id="prev-phone">📞 01705-363392</span>
-    <span id="prev-email">✉️ rezoana.akter.ju@gmail.com</span>
+    <strong id="prev-name">—</strong>
+    <span id="prev-pos">Select a teacher</span>
+    <span id="prev-phone"></span>
+    <span id="prev-email"></span>
   </div>
 
   <div class="divider"></div>
@@ -281,11 +492,173 @@ body.preview-print .toolbar{display:none!important;}
     <input id="f-semail" type="text" value="abu.rahan14@gmail.com"/>
   </div>
 
-  <button class="print-btn" type="button" onclick="printCover()">🖨️ Print / Save as PDF</button>
+  <div class="sticky-cta">
+    <button class="print-btn" type="button" onclick="openDesignPicker()">📄 Choose Design &amp; Print</button>
+  </div>
+  <p class="site-credit">
+    <span class="cr">© <span id="cr-year">2026</span> Designed &amp; developed by Raihan ·</span>
+    <a href="https://rahan.me" target="_blank" rel="noopener noreferrer">rahan.me</a>
+  </p>
+</div>
+
+<!-- DESIGN PICKER -->
+<div class="design-picker" id="design-picker">
+  <h2>Choose layout &amp; color</h2>
+  <p class="dp-sub">Pick a layout and a color pattern. Your form data fills the selected look before printing.</p>
+
+  <div class="dp-section-title">Layout</div>
+  <div class="design-grid">
+    <button type="button" class="design-card selected" data-design="classic" onclick="selectDesign('classic', this)">
+      <div class="thumb thumb-classic" aria-hidden="true">
+        <div class="t-head"><span class="t-logo"></span><div class="t-lines"><i></i><i></i></div></div>
+        <div class="t-badge"></div>
+        <div class="t-row"><span class="t-cell"></span><span class="t-cell"></span></div>
+        <div class="t-cols"><span class="t-box"></span><span class="t-box"></span></div>
+        <div class="t-foot"></div>
+      </div>
+      <h3>Classic</h3>
+      <p>Clean cards &amp; soft borders — default look.</p>
+    </button>
+    <button type="button" class="design-card" data-design="formal" onclick="selectDesign('formal', this)">
+      <div class="thumb thumb-formal" aria-hidden="true">
+        <div class="t-head"><span class="t-logo"></span><div class="t-lines"><i></i><i></i></div></div>
+        <div class="t-badge"></div>
+        <div class="t-row"><span class="t-cell"></span><span class="t-cell"></span></div>
+        <div class="t-cols"><span class="t-box"></span><span class="t-box"></span></div>
+        <div class="t-foot"></div>
+      </div>
+      <h3>Formal</h3>
+      <p>Centered header &amp; academic rules — formal report style.</p>
+    </button>
+    <button type="button" class="design-card" data-design="lined" onclick="selectDesign('lined', this)">
+      <div class="thumb thumb-lined" aria-hidden="true">
+        <div class="t-head"><span class="t-logo"></span><div class="t-lines"><i></i><i></i></div></div>
+        <div class="t-badge"></div>
+        <div class="t-row"><span class="t-cell"></span><span class="t-cell"></span></div>
+        <div class="t-cols"><span class="t-box"></span><span class="t-box"></span></div>
+        <div class="t-foot"></div>
+      </div>
+      <h3>Lined</h3>
+      <p>Table / grid borders — like an admit-card report.</p>
+    </button>
+    <button type="button" class="design-card" data-design="frame" onclick="selectDesign('frame', this)">
+      <div class="thumb thumb-frame" aria-hidden="true">
+        <div class="t-head"><span class="t-logo"></span><div class="t-lines"><i></i><i></i></div></div>
+        <div class="t-badge"></div>
+        <div class="t-row"><span class="t-cell"></span><span class="t-cell"></span></div>
+        <div class="t-cols"><span class="t-box"></span><span class="t-box"></span></div>
+        <div class="t-foot"></div>
+      </div>
+      <h3>Frame</h3>
+      <p>Double page frame &amp; bold bars — strong print contrast.</p>
+    </button>
+    <button type="button" class="design-card" data-design="banner" onclick="selectDesign('banner', this)">
+      <div class="thumb thumb-banner" aria-hidden="true">
+        <div class="t-head"><span class="t-logo"></span><div class="t-lines"><i></i><i></i></div></div>
+        <div class="t-badge"></div>
+        <div class="t-row"><span class="t-cell"></span><span class="t-cell"></span></div>
+        <div class="t-cols"><span class="t-box"></span><span class="t-box"></span></div>
+        <div class="t-foot"></div>
+      </div>
+      <h3>Banner</h3>
+      <p>Full-width colored header strip with logo.</p>
+    </button>
+    <button type="button" class="design-card" data-design="sidebar" onclick="selectDesign('sidebar', this)">
+      <div class="thumb thumb-sidebar" aria-hidden="true">
+        <div class="t-head"><span class="t-logo"></span><div class="t-lines"><i></i><i></i></div></div>
+        <div class="t-badge"></div>
+        <div class="t-row"><span class="t-cell"></span><span class="t-cell"></span></div>
+        <div class="t-cols"><span class="t-box"></span><span class="t-box"></span></div>
+        <div class="t-foot"></div>
+      </div>
+      <h3>Sidebar</h3>
+      <p>Left accent rail — modern report look.</p>
+    </button>
+    <button type="button" class="design-card" data-design="stack" onclick="selectDesign('stack', this)">
+      <div class="thumb thumb-stack" aria-hidden="true">
+        <div class="t-head"><span class="t-logo"></span><div class="t-lines"><i></i><i></i></div></div>
+        <div class="t-badge"></div>
+        <div class="t-row"><span class="t-cell"></span><span class="t-cell"></span></div>
+        <div class="t-cols"><span class="t-box"></span><span class="t-box"></span></div>
+        <div class="t-foot"></div>
+      </div>
+      <h3>Stack</h3>
+      <p>Stacked single-column blocks — airy &amp; clear.</p>
+    </button>
+  </div>
+
+  <div class="dp-section-title">Color pattern</div>
+  <div class="color-grid">
+    <button type="button" class="color-card selected" data-color="mono" onclick="selectColor('mono', this)">
+      <div class="swatch swatch-mono" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h3>Mono</h3>
+      <p>B&amp;W — printer safe</p>
+    </button>
+    <button type="button" class="color-card" data-color="navy" onclick="selectColor('navy', this)">
+      <div class="swatch swatch-navy" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h3>Navy</h3>
+      <p>Prime navy + red</p>
+    </button>
+    <button type="button" class="color-card" data-color="forest" onclick="selectColor('forest', this)">
+      <div class="swatch swatch-forest" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h3>Forest</h3>
+      <p>Green + warm</p>
+    </button>
+    <button type="button" class="color-card" data-color="burgundy" onclick="selectColor('burgundy', this)">
+      <div class="swatch swatch-burgundy" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h3>Burgundy</h3>
+      <p>Deep red + gold</p>
+    </button>
+    <button type="button" class="color-card" data-color="ocean" onclick="selectColor('ocean', this)">
+      <div class="swatch swatch-ocean" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h3>Ocean</h3>
+      <p>Teal + orange</p>
+    </button>
+    <button type="button" class="color-card" data-color="slate" onclick="selectColor('slate', this)">
+      <div class="swatch swatch-slate" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h3>Slate</h3>
+      <p>Cool gray + sky</p>
+    </button>
+    <button type="button" class="color-card" data-color="sunset" onclick="selectColor('sunset', this)">
+      <div class="swatch swatch-sunset" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h3>Sunset</h3>
+      <p>Orange + pink</p>
+    </button>
+    <button type="button" class="color-card" data-color="charcoal" onclick="selectColor('charcoal', this)">
+      <div class="swatch swatch-charcoal" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h3>Charcoal</h3>
+      <p>Dark + amber</p>
+    </button>
+    <button type="button" class="color-card" data-color="sand" onclick="selectColor('sand', this)">
+      <div class="swatch swatch-sand" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h3>Sand</h3>
+      <p>Warm brown</p>
+    </button>
+    <button type="button" class="color-card" data-color="rose" onclick="selectColor('rose', this)">
+      <div class="swatch swatch-rose" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h3>Rose</h3>
+      <p>Rose + teal</p>
+    </button>
+  </div>
+
+  <div class="dp-actions">
+    <button type="button" class="print-btn btn-secondary" onclick="backToForm()">← Back to form</button>
+    <button type="button" class="print-btn" onclick="confirmDesignAndPreview()">Continue to preview →</button>
+  </div>
+</div>
+
+<!-- PREVIEW ACTIONS -->
+<div class="preview-bar" id="preview-bar">
+  <span class="pb-label">Design: <span id="pb-design-name">Classic</span> · Color: <span id="pb-color-name">Mono</span></span>
+  <div class="pb-actions">
+    <button type="button" class="btn-secondary" onclick="backToDesignPicker()">← Designs</button>
+    <button type="button" class="btn-secondary" onclick="backToForm()">Edit form</button>
+    <button type="button" class="print-btn" onclick="doPrint()">🖨️ Print / Save PDF</button>
+  </div>
 </div>
 
 <!-- COVER PAGE -->
-<div class="cover-wrap">
+<div class="cover-wrap design-classic color-mono" id="cover-page">
   <div class="band-top"></div>
   <div class="band-red"></div>
 
@@ -306,17 +679,17 @@ body.preview-print .toolbar{display:none!important;}
       <div class="bb-label" id="p-doc-label">Assignment</div>
       <div class="bb-topic" id="p-topic">Design a Website Using HTML &amp; CSS</div>
       <div class="bb-meta">
-        <span id="p-sub">Machine Learning</span> &nbsp;|&nbsp;
-        <span id="p-code">CSE 4203</span> &nbsp;|&nbsp;
-        <span id="p-sem">Spring 2025</span>
+        <span id="p-sub">Software Engineering</span> &nbsp;|&nbsp;
+        <span id="p-code">CSE 4107</span> &nbsp;|&nbsp;
+        <span id="p-sem">Spring 2026</span>
       </div>
     </div>
 
     <div class="info-row">
-      <div class="info-chip"><div class="ic-label">Subject name</div><div class="ic-val" id="p-info-subject">Machine Learning</div></div>
+      <div class="info-chip"><div class="ic-label">Subject name</div><div class="ic-val" id="p-info-subject">Software Engineering</div></div>
       <div class="info-chip"><div class="ic-label">University</div><div class="ic-val">Prime University</div></div>
-      <div class="info-chip"><div class="ic-label">Course Code</div><div class="ic-val" id="p-code2">CSE 4203</div></div>
-      <div class="info-chip"><div class="ic-label">Semester</div><div class="ic-val" id="p-sem2">Spring 2025</div></div>
+      <div class="info-chip"><div class="ic-label">Course Code</div><div class="ic-val" id="p-code2">CSE 4107</div></div>
+      <div class="info-chip"><div class="ic-label">Semester</div><div class="ic-val" id="p-sem2">Spring 2026</div></div>
     </div>
 
     <div class="submit-grid">
@@ -324,11 +697,11 @@ body.preview-print .toolbar{display:none!important;}
       <div class="sub-box">
         <div class="sub-hdr hdr-to">Submitted To</div>
         <div class="sub-body">
-          <div class="srow"><div class="sl">Instructor Name</div><div class="sv" id="p-ins-name">Rezoana Akter</div></div>
-          <div class="srow"><div class="sl">Designation</div><div class="sv" id="p-ins-pos">Assistant Professor</div></div>
+          <div class="srow"><div class="sl">Instructor Name</div><div class="sv" id="p-ins-name">—</div></div>
+          <div class="srow"><div class="sl">Designation</div><div class="sv" id="p-ins-pos">—</div></div>
           <div class="srow"><div class="sl">Department</div><div class="sv">Dept. of CSE, Prime University</div></div>
-          <div class="srow"><div class="sl">Email</div><div class="sv sm" id="p-ins-email">rezoana.akter.ju@gmail.com</div></div>
-          <div class="srow"><div class="sl">Phone</div><div class="sv" id="p-ins-phone">01705-363392</div></div>
+          <div class="srow"><div class="sl">Email</div><div class="sv sm" id="p-ins-email">—</div></div>
+          <div class="srow"><div class="sl">Phone</div><div class="sv" id="p-ins-phone">—</div></div>
         </div>
       </div>
 
@@ -388,19 +761,21 @@ const SUBJECT_CODE = {
   'Artificial Intelligence':                  'CSE 4105',
   'Computer Graphics Lab':                    'CSE 4104',
   'Computer Graphics':                        'CSE 4103',
+  'Software Engineering':                     'CSE 4107',
+  'Digital Image Processing':                 'CSE 4207',
+  'Robotics':                                 'CSE 4243',
+  'Computer Networking':                      'CSE 4101',
+  'Computer Networking Lab':                  'CSE 4102',
   'Microprocessor':                           'CSE-3112',
   'Computer Peripherals and Devices':         'CSE 3209',
   'Web Engineering':                          'CSE-3211',
   'Web Technology Lab':                       'CSE-3212'
 };
 
-// Subject → Teacher mapping
+// Subject → Teacher mapping (optional; no default teacher)
 const SUBJECT_TEACHER = {
   'Microprocessor':                           'NS',
-  'Computer Peripherals and Devices':         'AR',
-  'Web Engineering':                          'RA',
-  'Web Technology Lab':                       'RA',
-  'custom':                                   'RA'
+  'Computer Peripherals and Devices':         'AR'
 };
 
 // Set today's date
@@ -408,18 +783,31 @@ const now = new Date();
 document.getElementById('f-date').valueAsDate = now;
 document.getElementById('p-date').textContent = now.toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'});
 
+function clearTeacher(){
+  document.getElementById('f-teacher').value = '';
+  document.getElementById('prev-name').textContent  = '—';
+  document.getElementById('prev-pos').textContent   = 'Select a teacher';
+  document.getElementById('prev-phone').textContent = '';
+  document.getElementById('prev-email').textContent = '';
+  document.getElementById('p-ins-name').textContent  = '—';
+  document.getElementById('p-ins-pos').textContent   = '—';
+  document.getElementById('p-ins-email').textContent = '—';
+  document.getElementById('p-ins-phone').textContent = '—';
+}
+
 function applyTeacher(key){
-  const k = key || document.getElementById('f-teacher').value;
+  const k = key !== undefined ? key : document.getElementById('f-teacher').value;
+  if(!k){
+    clearTeacher();
+    return;
+  }
   const t = TEACHERS[k];
   if(!t) return;
-  // update select to match
   document.getElementById('f-teacher').value = k;
-  // update preview bar
   document.getElementById('prev-name').textContent  = t.name;
   document.getElementById('prev-pos').textContent   = t.pos;
   document.getElementById('prev-phone').textContent = '📞 ' + t.phone;
   document.getElementById('prev-email').textContent = '✉️ ' + t.email;
-  // update cover page
   document.getElementById('p-ins-name').textContent  = t.name;
   document.getElementById('p-ins-pos').textContent   = t.pos;
   document.getElementById('p-ins-email').textContent = t.email;
@@ -440,15 +828,35 @@ function handleSubject(){
   if(sel.value !== 'custom' && SUBJECT_CODE[sel.value]){
     document.getElementById('f-code').value = SUBJECT_CODE[sel.value];
   }
-  // auto-switch teacher
-  const autoKey = SUBJECT_TEACHER[sel.value] || 'RA';
-  applyTeacher(autoKey);
+  // only auto teacher if subject has an explicit mapping (never default to RA)
+  if(SUBJECT_TEACHER[sel.value]){
+    applyTeacher(SUBJECT_TEACHER[sel.value]);
+  }
   updatePage();
+}
+
+function getCurrentYear(){
+  return new Date().getFullYear();
+}
+
+function getSemesterLabel(){
+  const term = document.getElementById('f-semester').value || 'Spring';
+  return term + ' ' + getCurrentYear();
+}
+
+/** Rough PU calendar guess: Spring Jan–Apr, Summer May–Aug, Fall Sep–Dec */
+function suggestSemester(){
+  const m = new Date().getMonth() + 1;
+  if(m >= 1 && m <= 4) return 'Spring';
+  if(m >= 5 && m <= 8) return 'Summer';
+  return 'Fall';
 }
 
 function updatePage(){
   const g = id => document.getElementById(id).value;
   const s = (id, val) => { const el=document.getElementById(id); if(el) el.textContent=val; };
+  const yh = document.getElementById('year-hint-val');
+  if(yh) yh.textContent = String(getCurrentYear());
 
   s('p-doc-label', g('f-doc-type') || 'Assignment');
   s('p-topic', g('f-topic') || 'Topic');
@@ -456,9 +864,10 @@ function updatePage(){
   s('p-sub',        subj);
   s('p-info-subject', subj);
   s('p-code',  g('f-code'));
-  s('p-sem',   g('f-semester'));
+  const semLabel = getSemesterLabel();
+  s('p-sem',   semLabel);
   s('p-code2', g('f-code'));
-  s('p-sem2',  g('f-semester'));
+  s('p-sem2',  semLabel);
   s('p-sname', g('f-sname'));
   s('p-sid',   g('f-sid'));
   s('p-sphone',g('f-sphone'));
@@ -473,11 +882,123 @@ function updatePage(){
   }
 }
 
-/** প্রিন্ট: আগে কভার স্ক্রিনে দেখানো, তারপর ডায়ালগ (শেষে ফর্মে ফেরা — afterprint) */
-function printCover(){
+/** Flow: form → design picker → preview → print */
+const DESIGN_NAMES = {
+  classic: 'Classic',
+  formal: 'Formal',
+  lined: 'Lined',
+  frame: 'Frame',
+  banner: 'Banner',
+  sidebar: 'Sidebar',
+  stack: 'Stack'
+};
+const COLOR_NAMES = {
+  mono: 'Mono',
+  navy: 'Navy',
+  forest: 'Forest',
+  burgundy: 'Burgundy',
+  ocean: 'Ocean',
+  slate: 'Slate',
+  sunset: 'Sunset',
+  charcoal: 'Charcoal',
+  sand: 'Sand',
+  rose: 'Rose'
+};
+const COLOR_CLASSES = [
+  'color-mono','color-navy','color-forest','color-burgundy','color-ocean',
+  'color-slate','color-sunset','color-charcoal','color-sand','color-rose'
+];
+const DESIGN_CLASSES = [
+  'design-classic','design-formal','design-lined','design-frame',
+  'design-banner','design-sidebar','design-stack'
+];
+let selectedDesign = 'classic';
+let selectedColor = 'mono';
+
+function setBodyMode(mode){
+  document.body.classList.remove('pick-design', 'preview-print');
+  if(mode) document.body.classList.add(mode);
+}
+
+function updatePreviewLabels(){
+  const d = document.getElementById('pb-design-name');
+  const c = document.getElementById('pb-color-name');
+  if(d) d.textContent = DESIGN_NAMES[selectedDesign] || selectedDesign;
+  if(c) c.textContent = COLOR_NAMES[selectedColor] || selectedColor;
+}
+
+function applyDesign(name){
+  selectedDesign = name;
+  const cover = document.getElementById('cover-page');
+  DESIGN_CLASSES.forEach(cls => cover.classList.remove(cls));
+  cover.classList.add('design-' + name);
+  updatePreviewLabels();
+}
+
+function applyColor(name){
+  selectedColor = name;
+  const cover = document.getElementById('cover-page');
+  COLOR_CLASSES.forEach(cls => cover.classList.remove(cls));
+  cover.classList.add('color-' + name);
+  updatePreviewLabels();
+}
+
+function selectDesign(name, btn){
+  applyDesign(name);
+  document.querySelectorAll('.design-card').forEach(c => c.classList.remove('selected'));
+  if(btn) btn.classList.add('selected');
+}
+
+function selectColor(name, btn){
+  applyColor(name);
+  document.querySelectorAll('.color-card').forEach(c => c.classList.remove('selected'));
+  if(btn) btn.classList.add('selected');
+}
+
+function syncPickerSelection(){
+  document.querySelectorAll('.design-card').forEach(c => {
+    c.classList.toggle('selected', c.getAttribute('data-design') === selectedDesign);
+  });
+  document.querySelectorAll('.color-card').forEach(c => {
+    c.classList.toggle('selected', c.getAttribute('data-color') === selectedColor);
+  });
+}
+
+function openDesignPicker(){
   applyTeacher();
   updatePage();
-  document.body.classList.add('preview-print');
+  applyDesign(selectedDesign);
+  applyColor(selectedColor);
+  syncPickerSelection();
+  setBodyMode('pick-design');
+  window.scrollTo(0, 0);
+}
+
+function confirmDesignAndPreview(){
+  applyTeacher();
+  updatePage();
+  applyDesign(selectedDesign);
+  applyColor(selectedColor);
+  setBodyMode('preview-print');
+  window.scrollTo(0, 0);
+}
+
+function backToDesignPicker(){
+  setBodyMode('pick-design');
+  window.scrollTo(0, 0);
+}
+
+function backToForm(){
+  setBodyMode(null);
+  window.scrollTo(0, 0);
+}
+
+function doPrint(){
+  applyTeacher();
+  updatePage();
+  applyDesign(selectedDesign);
+  applyColor(selectedColor);
+  setBodyMode('preview-print');
   requestAnimationFrame(function(){
     requestAnimationFrame(function(){
       window.print();
@@ -488,10 +1009,14 @@ function printCover(){
 window.addEventListener('beforeprint', function(){
   applyTeacher();
   updatePage();
+  applyDesign(selectedDesign);
+  applyColor(selectedColor);
 });
 
 window.addEventListener('afterprint', function(){
-  document.body.classList.remove('preview-print');
+  if(!document.body.classList.contains('pick-design')){
+    setBodyMode('preview-print');
+  }
 });
 
 // Wire all inputs
@@ -500,9 +1025,15 @@ document.querySelectorAll('.toolbar input,.toolbar select').forEach(el=>{
   el.addEventListener('change', updatePage);
 });
 
-// Init
-// Init — first subject fills code + cover
+// Init — first subject fills code + cover; teacher stays unselected
+document.getElementById('f-semester').value = suggestSemester();
+const crYear = document.getElementById('cr-year');
+if(crYear) crYear.textContent = String(getCurrentYear());
 handleSubject();
+clearTeacher();
+applyDesign('classic');
+applyColor('mono');
+updatePage();
 </script>
 </body>
 </html>
